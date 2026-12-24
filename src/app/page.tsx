@@ -225,52 +225,53 @@ function CarDiagram({ damages }: { damages: DamageItem[] }) {
 
 function HeroSection({ onStart }: { onStart: () => void }) {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      <div className="absolute inset-0">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-sky-500/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-orange-500/5 rounded-full blur-3xl" />
-        <div className="absolute inset-0" style={{ backgroundImage: "radial-gradient(rgba(148,163,184,0.03) 1px, transparent 1px)", backgroundSize: "40px 40px" }} />
-      </div>
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden hero-bg">
+      <div className="orb orb-1" /><div className="orb orb-2" /><div className="orb orb-3" />
       <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
-        <div className="animate-fade-in mb-6">
-          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-sm font-medium">
-            <IconZap className="w-4 h-4" /> AI-Powered Vehicle Inspection
+        <div className="animate-fade-in mb-8">
+          <span className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-sky-500/8 border border-sky-500/15 text-sky-400 text-sm font-medium backdrop-blur-sm">
+            <span className="relative flex h-2 w-2"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75" /><span className="relative inline-flex rounded-full h-2 w-2 bg-sky-500" /></span>
+            AI-Powered Vehicle Inspection
           </span>
         </div>
-        <h1 className="animate-slide-up text-5xl md:text-7xl font-black tracking-tight mb-6">
-          <span className="text-white">Know Before</span><br />
-          <span className="gradient-text">You Buy</span>
+        <h1 className="animate-slide-up text-5xl sm:text-6xl md:text-8xl font-black tracking-tight mb-8 leading-[0.95]">
+          <span className="text-white">Know Before</span><br /><span className="gradient-text">You Buy</span>
         </h1>
-        <p className="animate-slide-up text-lg md:text-xl text-slate-400 max-w-2xl mx-auto mb-10" style={{ animationDelay: "0.1s" }}>
-          Upload photos of any vehicle. Our AI detects dents, scratches, rust, paint issues, and structural damage in seconds — giving you a comprehensive condition report with repair cost estimates.
+        <p className="animate-slide-up text-lg md:text-xl text-slate-400 max-w-2xl mx-auto mb-12 leading-relaxed" style={{ animationDelay: "0.1s" }}>
+          Upload car photos and get instant AI damage detection, condition scoring, and repair cost estimates — make smarter buying decisions.
         </p>
         <div className="animate-slide-up flex flex-col sm:flex-row gap-4 justify-center" style={{ animationDelay: "0.2s" }}>
-          <button onClick={onStart} className="group px-8 py-4 rounded-xl bg-gradient-to-r from-sky-500 to-sky-600 text-white font-semibold text-lg shadow-lg shadow-sky-500/25 hover:shadow-sky-500/40 transition-all duration-300 hover:scale-105 flex items-center justify-center gap-2">
+          <button onClick={onStart} className="group btn-primary px-10 py-4 rounded-2xl text-white font-semibold text-lg flex items-center justify-center gap-2.5">
             <IconCamera className="w-5 h-5" /> Start Inspection <IconArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
           </button>
-          <button onClick={onStart} className="px-8 py-4 rounded-xl border border-slate-600 text-slate-300 font-semibold text-lg hover:bg-slate-800 transition-all duration-300">
+          <button onClick={onStart} className="px-10 py-4 rounded-2xl border border-slate-700/80 text-slate-300 font-semibold text-lg hover:bg-white/5 hover:border-slate-600 transition-all duration-300 backdrop-blur-sm">
             Try Demo
           </button>
         </div>
-        <div className="animate-slide-up mt-16 grid grid-cols-3 gap-8 max-w-lg mx-auto" style={{ animationDelay: "0.3s" }}>
-          {[{ value: "95%", label: "Detection Rate" }, { value: "<30s", label: "Analysis Time" }, { value: "7+", label: "Damage Types" }].map((s) => (
-            <div key={s.label}><div className="text-2xl font-bold text-white">{s.value}</div><div className="text-xs text-slate-500 mt-1">{s.label}</div></div>
+        <div className="animate-slide-up mt-20 grid grid-cols-3 gap-5 max-w-xl mx-auto" style={{ animationDelay: "0.3s" }}>
+          {[{ value: "95%", label: "Detection Accuracy", ico: <IconTarget className="w-5 h-5" /> }, { value: "<30s", label: "Analysis Speed", ico: <IconZap className="w-5 h-5" /> }, { value: "7+", label: "Damage Types", ico: <IconShield className="w-5 h-5" /> }].map((s) => (
+            <div key={s.label} className="glass-card-static rounded-2xl p-5 stat-shimmer">
+              <div className="text-sky-400/60 mb-2 flex justify-center">{s.ico}</div>
+              <div className="text-3xl font-black text-white">{s.value}</div>
+              <div className="text-[11px] text-slate-500 mt-1 uppercase tracking-wider">{s.label}</div>
+            </div>
           ))}
         </div>
-        <div className="animate-slide-up mt-20 grid md:grid-cols-3 gap-6" style={{ animationDelay: "0.4s" }}>
+        <div className="animate-slide-up mt-20 grid md:grid-cols-3 gap-5" style={{ animationDelay: "0.4s" }}>
           {[
-            { icon: <IconShield className="w-8 h-8" />, title: "Damage Detection", desc: "AI identifies dents, scratches, rust, paint damage, and structural issues from photos." },
-            { icon: <IconStar className="w-8 h-8" />, title: "Condition Scoring", desc: "Get a detailed 0-100 score with grade breakdown across 5 categories." },
-            { icon: <IconDollar className="w-8 h-8" />, title: "Cost Estimation", desc: "Receive estimated repair costs and market value impact for informed decisions." },
+            { icon: <IconShield className="w-7 h-7" />, title: "Damage Detection", desc: "Identifies dents, scratches, rust, paint damage, and structural issues from uploaded photos.", iconBg: "bg-sky-500/10 text-sky-400" },
+            { icon: <IconStar className="w-7 h-7" />, title: "Condition Scoring", desc: "Detailed 0-100 score with letter grade and breakdown across 5 inspection categories.", iconBg: "bg-amber-500/10 text-amber-400" },
+            { icon: <IconDollar className="w-7 h-7" />, title: "Cost Estimation", desc: "Repair cost range, market value impact, and buy/negotiate/avoid recommendation.", iconBg: "bg-emerald-500/10 text-emerald-400" },
           ].map((f) => (
-            <div key={f.title} className="glass-card rounded-2xl p-6 text-left hover:border-sky-500/30 transition-colors">
-              <div className="text-sky-400 mb-4">{f.icon}</div>
-              <h3 className="text-white font-semibold text-lg mb-2">{f.title}</h3>
-              <p className="text-slate-400 text-sm">{f.desc}</p>
+            <div key={f.title} className="glass-card rounded-2xl p-7 text-left group">
+              <div className={`w-12 h-12 rounded-xl ${f.iconBg} flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300`}>{f.icon}</div>
+              <h3 className="text-white font-bold text-lg mb-2">{f.title}</h3>
+              <p className="text-slate-400 text-sm leading-relaxed">{f.desc}</p>
             </div>
           ))}
         </div>
       </div>
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#030712] to-transparent" />
     </section>
   );
 }
@@ -296,12 +297,20 @@ function UploadSection({ images, setImages, onAnalyze, isAnalyzing }: { images: 
           <h2 className="text-3xl font-bold text-white mb-3">Upload Vehicle Photos</h2>
           <p className="text-slate-400">Upload up to 10 photos from different angles for the most accurate inspection</p>
         </div>
-        <div className={`relative border-2 border-dashed rounded-2xl p-12 text-center transition-all duration-300 cursor-pointer ${isDragging ? "border-sky-500 bg-sky-500/5 scale-[1.01]" : "border-slate-600 hover:border-slate-500 hover:bg-slate-800/30"}`}
+        <div className={`upload-zone rounded-2xl p-16 text-center cursor-pointer ${isDragging ? "dragging scale-[1.01]" : ""}`}
           onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }} onDragLeave={() => setIsDragging(false)} onDrop={handleDrop} onClick={() => fileInputRef.current?.click()}>
           <input ref={fileInputRef} type="file" accept="image/*" multiple className="hidden" onChange={(e) => e.target.files && handleFiles(e.target.files)} />
-          <IconUpload className="w-12 h-12 text-slate-500 mx-auto mb-4" />
-          <p className="text-lg text-slate-300 font-medium">Drag & drop photos here, or <span className="text-sky-400">browse</span></p>
-          <p className="text-sm text-slate-500 mt-2">JPG, PNG, WebP — up to 10 images, 10MB each</p>
+          <div className="w-16 h-16 rounded-2xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center mx-auto mb-5">
+            <IconUpload className="w-8 h-8 text-sky-400" />
+          </div>
+          <p className="text-xl text-white font-semibold mb-1">Drag & drop vehicle photos</p>
+          <p className="text-sm text-slate-400">or <span className="text-sky-400 font-medium underline underline-offset-2 decoration-sky-400/30">click to browse</span> your files</p>
+          <div className="flex items-center justify-center gap-4 mt-5 text-xs text-slate-600">
+            <span className="px-2 py-1 rounded-md bg-slate-800/60 border border-slate-700/40">JPG</span>
+            <span className="px-2 py-1 rounded-md bg-slate-800/60 border border-slate-700/40">PNG</span>
+            <span className="px-2 py-1 rounded-md bg-slate-800/60 border border-slate-700/40">WebP</span>
+            <span className="text-slate-600">up to 10 images</span>
+          </div>
         </div>
         {images.length > 0 && (
           <div className="mt-8">
@@ -355,21 +364,40 @@ function AnalyzingOverlay({ imageCount }: { imageCount: number }) {
   useEffect(() => { const interval = setInterval(() => { setStep((s) => (s < steps.length - 1 ? s + 1 : s)); }, 2000); return () => clearInterval(interval); }, [steps.length]);
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/95 backdrop-blur-sm flex items-center justify-center">
-      <div className="text-center">
-        <div className="relative w-40 h-40 mx-auto mb-8">
-          <div className="absolute inset-0 rounded-full border-4 border-sky-500/20" />
-          <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-sky-500 animate-spin" />
-          <div className="absolute inset-3 rounded-full border-4 border-transparent border-b-orange-500" style={{ animation: "spin 2s linear infinite reverse" }} />
-          <div className="absolute inset-0 flex items-center justify-center"><IconCar className="w-16 h-16 text-sky-400" /></div>
+    <div className="fixed inset-0 z-50 bg-[#030712]/98 backdrop-blur-xl flex items-center justify-center">
+      <div className="absolute inset-0 hero-bg opacity-40" />
+      <div className="relative text-center">
+        <div className="relative w-48 h-48 mx-auto mb-10">
+          {/* Outer ring */}
+          <div className="absolute inset-0 rounded-full border-2 border-sky-500/10" />
+          <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-sky-500 animate-spin" style={{ animationDuration: "2s" }} />
+          {/* Middle ring */}
+          <div className="absolute inset-4 rounded-full border-2 border-transparent border-b-cyan-400" style={{ animation: "spin 3s linear infinite reverse" }} />
+          {/* Inner ring */}
+          <div className="absolute inset-8 rounded-full border border-orange-500/20" />
+          <div className="absolute inset-8 rounded-full border border-transparent border-r-orange-500" style={{ animation: "spin 1.5s linear infinite" }} />
+          {/* Center */}
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="w-20 h-20 rounded-2xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center">
+              <IconCar className="w-10 h-10 text-sky-400" />
+            </div>
+          </div>
+          {/* Pulse */}
+          <div className="absolute inset-0 rounded-full border border-sky-500/30 damage-pulse" />
         </div>
-        <h2 className="text-2xl font-bold text-white mb-2">Inspecting Vehicle</h2>
-        <p className="text-slate-400 mb-6">Analyzing {imageCount} photo{imageCount > 1 ? "s" : ""} with AI</p>
-        <div className="max-w-xs mx-auto space-y-2">
+        <h2 className="text-3xl font-black text-white mb-2">Inspecting Vehicle</h2>
+        <p className="text-slate-400 mb-8 text-lg">Analyzing {imageCount} photo{imageCount > 1 ? "s" : ""} with Claude AI</p>
+        <div className="glass-card-static rounded-2xl p-6 max-w-sm mx-auto space-y-3">
           {steps.map((s, i) => (
-            <div key={s} className={`flex items-center gap-2 text-sm transition-all duration-500 ${i < step ? "text-green-400" : i === step ? "text-sky-400" : "text-slate-600"}`}>
-              {i < step ? <IconCheck className="w-4 h-4 flex-shrink-0" /> : i === step ? <span className="w-4 h-4 flex-shrink-0 border-2 border-sky-500 border-t-transparent rounded-full animate-spin" /> : <span className="w-4 h-4 flex-shrink-0 rounded-full border border-slate-700" />}
-              {s}
+            <div key={s} className={`flex items-center gap-3 text-sm transition-all duration-500 ${i < step ? "text-emerald-400" : i === step ? "text-sky-400" : "text-slate-700"}`}>
+              {i < step ? (
+                <div className="w-5 h-5 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0"><IconCheck className="w-3 h-3" /></div>
+              ) : i === step ? (
+                <span className="w-5 h-5 flex-shrink-0 border-2 border-sky-500 border-t-transparent rounded-full animate-spin" />
+              ) : (
+                <span className="w-5 h-5 flex-shrink-0 rounded-full border border-slate-800 bg-slate-900" />
+              )}
+              <span className="text-left">{s}</span>
             </div>
           ))}
         </div>
@@ -469,10 +497,21 @@ function ReportSection({ result, onReset }: { result: InspectionResult; onReset:
 
 function Navbar() {
   return (
-    <nav className="fixed top-0 left-0 right-0 z-40 bg-slate-900/80 backdrop-blur-lg border-b border-slate-800">
+    <nav className="fixed top-0 left-0 right-0 z-40 nav-blur">
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        <div className="flex items-center gap-2"><IconShield className="w-7 h-7 text-sky-400" /><span className="text-lg font-bold text-white">Auto<span className="text-sky-400">Inspect</span> AI</span></div>
-        <a href="https://github.com/inayat-s-baloch/autoinspect-ai" target="_blank" rel="noopener noreferrer" className="text-sm text-slate-400 hover:text-white transition-colors">GitHub</a>
+        <div className="flex items-center gap-3">
+          <div className="relative">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-sky-500/20">
+              <IconShield className="w-5 h-5 text-white" />
+            </div>
+            <div className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-green-400 border-2 border-gray-900" />
+          </div>
+          <span className="text-lg font-bold text-white tracking-tight">Auto<span className="gradient-text-static">Inspect</span> <span className="text-xs font-medium text-slate-500 ml-0.5">AI</span></span>
+        </div>
+        <div className="flex items-center gap-4">
+          <span className="hidden sm:flex items-center gap-1.5 text-xs text-emerald-400"><span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />System Online</span>
+          <a href="https://github.com/inayat-engineer/autoinspect-ai" target="_blank" rel="noopener noreferrer" className="text-sm text-slate-400 hover:text-white transition-colors px-3 py-1.5 rounded-lg hover:bg-white/5">GitHub</a>
+        </div>
       </div>
     </nav>
   );
@@ -480,10 +519,15 @@ function Navbar() {
 
 function Footer() {
   return (
-    <footer className="border-t border-slate-800 py-8 px-6">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
-        <div className="flex items-center gap-2"><IconShield className="w-5 h-5 text-sky-400" /><span className="font-semibold text-white">Auto<span className="text-sky-400">Inspect</span> AI</span></div>
-        <p className="text-sm text-slate-500">AI-Powered Vehicle Inspection System. Built with Next.js &amp; Claude AI.</p>
+    <footer className="border-t border-slate-800/50 py-10 px-6 bg-gradient-to-t from-slate-900/50 to-transparent">
+      <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+        <div className="flex items-center gap-3">
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-500 to-cyan-400 flex items-center justify-center">
+            <IconShield className="w-4 h-4 text-white" />
+          </div>
+          <span className="font-bold text-white">AutoInspect <span className="text-xs text-slate-500 font-medium">AI</span></span>
+        </div>
+        <p className="text-sm text-slate-600">AI-Powered Vehicle Inspection &mdash; Built with Next.js &amp; Claude AI</p>
       </div>
     </footer>
   );
